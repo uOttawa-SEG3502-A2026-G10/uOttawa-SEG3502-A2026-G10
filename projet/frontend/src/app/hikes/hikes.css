@@ -1,0 +1,11 @@
+.hero {
+    background: linear-gradient(110deg, #e2efe2, #f1f1d9);
+    border-radius: .9rem;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+}
+
+a.primary {
+    display: inline-block;
+    text-decoration: none;
+}

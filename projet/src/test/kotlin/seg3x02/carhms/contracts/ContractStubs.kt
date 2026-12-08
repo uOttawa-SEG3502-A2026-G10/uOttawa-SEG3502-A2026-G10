@@ -52,6 +52,7 @@ class ContractStubs {
     }
     val trailRepository = object : TrailRepository {
         override fun find(id: String) = trails[id]
+        override fun all() = trails.values.toList()
     }
     val registrationRepository = object : RegistrationRepository {
         override fun forHike(hikeId: HikeId) = registrations.values.filter { it.hikeId == hikeId }

@@ -1,0 +1,16 @@
+<h2>{{ hike().title }}</h2>
+<p>{{ hike().description }}</p>
+<dl class="hike-facts">
+  <div><dt>Sentier</dt><dd>{{ hike().trailName }} — {{ difficulty(hike().difficulty) }}</dd></div>
+  <div><dt>Point de départ</dt><dd>{{ hike().departurePoint }}</dd></div>
+  <div><dt>Départ</dt><dd>{{ when(hike().startsAt) }} (Ottawa)</dd></div>
+  <div><dt>Durée</dt><dd>{{ hike().durationMinutes }} min</dd></div>
+  <div><dt>Échéance</dt><dd>{{ when(hike().registrationDeadline) }} (Ottawa)</dd></div>
+  <div><dt>Statut</dt><dd>{{ status(hike().status) }}</dd></div>
+</dl>
+@if (hike().geometry) {
+  <trail-map [geometry]="hike().geometry" [point]="hike().meetingPoint"></trail-map>
+}
+@if (hike().meetingPoint; as point) {
+  <p>Point de rencontre : {{ point.latitude }}, {{ point.longitude }}</p>
+}

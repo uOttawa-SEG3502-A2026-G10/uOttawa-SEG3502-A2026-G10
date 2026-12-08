@@ -10,7 +10,8 @@ data class HikeDetails(
     val startsAt: Instant,
     val durationMinutes: Int,
     val registrationDeadline: Instant,
-    val capacity: Int
+    val capacity: Int,
+    val meetingPoint: MeetingPoint? = null
 ) {
     init {
         require(title.isNotBlank() && description.isNotBlank() && trailId.isNotBlank())

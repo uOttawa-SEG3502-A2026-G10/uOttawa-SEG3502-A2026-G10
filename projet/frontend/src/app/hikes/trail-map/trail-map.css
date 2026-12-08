@@ -1,0 +1,8 @@
+.map-surface {
+    height: clamp(15rem, 38vw, 28rem);
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    margin-bottom: 1rem;
+    background: #e6ebdf;
+}

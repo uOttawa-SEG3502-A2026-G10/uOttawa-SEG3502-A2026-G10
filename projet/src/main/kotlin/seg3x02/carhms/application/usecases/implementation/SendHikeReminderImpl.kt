@@ -11,7 +11,9 @@ class SendHikeReminderImpl(private val env: UseCaseHelpers) : SendHikeReminder {
         val targetDate = env.localDate(query.targetDate)
         require(targetDate == env.today().plusDays(1)) { "Reminders target tomorrow" }
         val targets = env.transactions.run {
-            env.hikes.all().filter { it.date == targetDate && it.status != HikeStatus.CANCELLED }
+            env.hikes.all().filter {
+                it.date == targetDate && it.status != HikeStatus.CANCELLED && (query.hikeId == null || it.id.value == query.hikeId)
+            }
                 .map { hike -> Triple(hike, env.trails.get(hike.details.trailId), env.registrations.confirmed(hike.id).toList()) }
         }
         targets.forEach { (hike, trail, registrations) ->

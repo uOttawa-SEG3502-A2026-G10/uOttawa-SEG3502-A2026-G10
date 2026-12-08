@@ -259,6 +259,17 @@ class ContractSteps {
         assertTrue(s.events.any { it.type == "HikeCreated" })
     }
 
+    @Given("the organizer selects a meeting point")
+    fun selectMeetingPoint() {
+        createQuery = createQuery.copy(meetingPoint = seg3x02.carhms.domain.hikingevents.MeetingPoint(45.5039, -75.8113))
+    }
+
+    @Then("the selected meeting point is saved")
+    fun savedMeetingPoint() {
+        success()
+        assertEquals(createQuery.meetingPoint, currentHike().details.meetingPoint)
+    }
+
     @Then("the hike is not created")
     fun notCreated() { assertTrue(s.hikes.isEmpty()) }
 

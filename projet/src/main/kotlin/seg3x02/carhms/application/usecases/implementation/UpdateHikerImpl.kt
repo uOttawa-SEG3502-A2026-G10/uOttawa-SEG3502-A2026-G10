@@ -17,7 +17,7 @@ class UpdateHikerImpl(private val env: UseCaseHelpers) : UpdateHiker {
         require(certificateParts.all { it == null } || certificateParts.all { it != null }) {
             "All certification fields are required"
         }
-        val hiker = env.hikers.get(email)
+        val hiker = env.hikers.getForUpdate(email)
         val oldProfile = hiker.profile
         val oldMembership = hiker.membership
         val oldCertification = hiker.certification

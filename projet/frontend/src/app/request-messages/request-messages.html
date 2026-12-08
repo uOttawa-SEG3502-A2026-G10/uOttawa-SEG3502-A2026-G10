@@ -1,0 +1,3 @@
+@if (request().error) { <p class="message error" role="alert">{{ request().error }}</p> }
+@if (request().notice) { <p class="message success" role="status">{{ request().notice }}</p> }
+@if (request().busy) { <p class="loading" role="status">Chargement…</p> }

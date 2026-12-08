@@ -1,0 +1,35 @@
+<app-request-messages [request]="request"></app-request-messages>
+<section class="panel">
+  <h1>Créer une randonnée</h1>
+  <p>Les heures sont interprétées dans le fuseau de l’Outaouais (America/Toronto).</p>
+  <form #form="ngForm" (ngSubmit)="createHike()">
+    <label>Titre <input name="title" required [(ngModel)]="hikeForm.title"></label>
+    <label>Description <textarea name="description" required [(ngModel)]="hikeForm.description"></textarea></label>
+    <div class="fields">
+      <label>Sentier
+        <select name="trail" required [(ngModel)]="hikeForm.trailId" (ngModelChange)="clearPoint()">
+          <option value="">Choisir un sentier</option>
+          @for (trail of trails; track trail.id) { <option [value]="trail.id">{{ trail.name }} — {{ difficulty(trail.difficulty) }}</option> }
+        </select>
+      </label>
+      <label>Date <input required type="date" name="date" [min]="today" [(ngModel)]="hikeForm.date"></label>
+      <label>Heure de départ <input required type="time" name="start" [(ngModel)]="hikeForm.startTime"></label>
+      <label>Durée (minutes) <input required type="number" min="1" name="duration" [(ngModel)]="hikeForm.durationMinutes"></label>
+      <label>Date et heure limite d’inscription <input required type="datetime-local" name="deadline" [(ngModel)]="hikeForm.registrationDeadline"></label>
+      <label>Capacité <input required type="number" min="1" name="capacity" [(ngModel)]="hikeForm.capacity"></label>
+    </div>
+    @if (selectedTrail; as trail) {
+      <fieldset>
+        <legend>Point de rencontre</legend>
+        <p>Point de départ du sentier : {{ trail.departurePoint }}. Cliquez sur la carte ou saisissez les coordonnées.</p>
+        <trail-map [geometry]="trail.geometry" [point]="point" [editable]="true" (pointChange)="setPoint($event)"></trail-map>
+        <div class="fields">
+          <label>Latitude <input type="number" step="any" min="-90" max="90" name="latitude" [(ngModel)]="latitude"></label>
+          <label>Longitude <input type="number" step="any" min="-180" max="180" name="longitude" [(ngModel)]="longitude"></label>
+        </div>
+        <button class="secondary" type="button" (click)="clearPoint()">Effacer le point</button>
+      </fieldset>
+    }
+    <button class="primary" [disabled]="request.busy || form.invalid">Publier la randonnée</button>
+  </form>
+</section>

@@ -1,0 +1,15 @@
+:host {
+    display: block;
+}
+
+.panel {
+    margin-bottom: 0;
+}
+
+p {
+    margin: .45rem 0;
+}
+
+button {
+    margin-top: .6rem;
+}

@@ -8,6 +8,7 @@ class HikersFacade(
     private val factory: HikerFactory
 ) {
     fun get(email: Email) = requireNotNull(repository.find(email)) { "Unknown hiker" }
+    fun getForUpdate(email: Email) = requireNotNull(repository.findForUpdate(email)) { "Unknown hiker" }
     fun register(code: String, email: Email, hash: String, profile: HikerProfile, waiver: Waiver): Hiker {
         require(repository.find(email) == null) { "Email already registered" }
         val invitation = requireNotNull(invitations.find(code)) { "Invalid invitation" }
@@ -15,7 +16,7 @@ class HikersFacade(
         val hiker = factory.create(email, hash, profile, waiver)
         invitation.consume()
         invitations.save(invitation)
-        repository.save(hiker)
+        repository.add(hiker)
         return hiker
     }
     fun save(hiker: Hiker) = repository.save(hiker)

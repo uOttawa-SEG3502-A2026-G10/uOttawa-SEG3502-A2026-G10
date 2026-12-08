@@ -1,6 +1,7 @@
 package seg3x02.carhms.application.dtos.queries
 
 import java.util.*
+import seg3x02.carhms.domain.hikingevents.MeetingPoint
 
 data class CreateHikeQuery(
     val organizerEmail: String,
@@ -11,5 +12,6 @@ data class CreateHikeQuery(
     val startTime: Date,
     val expectedDurationMinutes: Int,
     val registrationDeadline: Date,
-    val capacity: Int
+    val capacity: Int,
+    val meetingPoint: MeetingPoint? = null
 )

@@ -15,3 +15,10 @@ Feature: Create a hike
     When the organizer attempts to create the hike
     Then the hike is not created
     And a validation error is returned
+
+  Scenario: Create a hike with a meeting point
+    Given an authenticated hiking organizer
+    And the organizer selects a meeting point
+    When the organizer submits valid hike information
+    Then the hike is saved with a unique identifier
+    And the selected meeting point is saved

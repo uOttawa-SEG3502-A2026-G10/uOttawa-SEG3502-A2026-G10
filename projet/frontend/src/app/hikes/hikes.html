@@ -1,0 +1,56 @@
+<app-request-messages [request]="request"></app-request-messages>
+<section class="hero">
+  <span class="eyebrow">Club de randonnée · Parc de la Gatineau</span>
+  <h1>Les randonnées du club</h1>
+  <p>Choisissez un sentier, vérifiez les places disponibles et préparez votre prochaine sortie.</p>
+</section>
+<form class="panel filters" (ngSubmit)="search()" aria-label="Filtres des randonnées">
+  <label>Nom du sentier <input name="trailName" type="search" [(ngModel)]="filters.trailName"></label>
+  <label>Date <input name="date" type="date" [(ngModel)]="filters.date"></label>
+  <label>Difficulté
+    <select name="difficulty" [(ngModel)]="filters.difficulty">
+      <option value="">Toutes</option>
+      @for (option of difficulties; track option[0]) { <option [value]="option[0]">{{ option[1] }}</option> }
+    </select>
+  </label>
+  <button class="primary" [disabled]="request.busy">Rechercher</button>
+  <button class="secondary" type="button" (click)="resetSearch()" [disabled]="request.busy">Tout afficher</button>
+</form>
+<section>
+  <h2>Randonnées ouvertes</h2>
+  <div class="cards">
+    @for (hike of hikes; track hike.id) {
+      <app-hike-card [hike]="hike" [recommended]="isHiker && recommended.has(hike.id)"
+                     (showDetails)="selected = $event"></app-hike-card>
+    } @empty {
+      @if (!request.busy) { <p>Aucune randonnée ouverte ne correspond aux critères.</p> }
+    }
+  </div>
+</section>
+@if (isHiker && full.length) {
+  <section>
+    <h2>Randonnées complètes avec liste d’attente</h2>
+    <div class="cards">
+      @for (hike of full; track hike.id) {
+        <app-hike-card [hike]="hike" (showDetails)="selected = $event"></app-hike-card>
+      }
+    </div>
+  </section>
+}
+@if (selected; as hike) {
+  @if (isHiker || hike.status !== 'COMPLETE') {
+    <section class="panel" aria-label="Détails de la randonnée">
+      <app-hike-details [hike]="hike"></app-hike-details>
+      <div class="actions">
+        @if (isHiker) {
+          <button class="primary" (click)="signUp(hike)" [disabled]="request.busy">
+            {{ hike.status === 'COMPLETE' ? 'Rejoindre la liste d’attente' : 'Confirmer mon inscription' }}
+          </button>
+        } @else if (!isSignedIn) {
+          <a class="primary" routerLink="/login">Se connecter pour s’inscrire</a>
+        }
+        <button class="secondary" (click)="selected = null">Masquer les détails</button>
+      </div>
+    </section>
+  }
+}

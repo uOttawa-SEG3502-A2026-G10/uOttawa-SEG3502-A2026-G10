@@ -18,7 +18,7 @@ class CreateHikeImpl(private val env: UseCaseHelpers) : CreateHike {
         trail.requireAvailable(date)
         env.hikers.get(email).requireOrganizer(date, trail.difficulty)
         val details = HikeDetails(query.title, query.description, trail.id, startsAt,
-            query.expectedDurationMinutes, query.registrationDeadline.toInstant(), query.capacity)
+            query.expectedDurationMinutes, query.registrationDeadline.toInstant(), query.capacity, query.meetingPoint)
         val hike = env.hikes.create(email, details, env.clock.instant())
         env.event("HikeCreated", hike.id.value)
         env.lifecycle(hike)

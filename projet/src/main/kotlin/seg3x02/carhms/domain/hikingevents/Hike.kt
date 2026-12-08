@@ -9,9 +9,11 @@ class Hike(
     val id: HikeId,
     val organizerEmail: Email,
     val details: HikeDetails,
-    createdAt: Instant
+    createdAt: Instant,
+    history: List<LifecycleEntry> = listOf(LifecycleEntry(HikeStatus.OPEN, organizerEmail.value, createdAt))
 ) {
-    private val entries = mutableListOf(LifecycleEntry(HikeStatus.OPEN, organizerEmail.value, createdAt))
+    private val entries = history.toMutableList()
+    init { require(entries.isNotEmpty() && entries.first().status == HikeStatus.OPEN) }
     val history: List<LifecycleEntry> get() = entries.toList()
     val status: HikeStatus get() = entries.last().status
     val date: LocalDate get() = details.startsAt.atZone(CLUB_ZONE).toLocalDate()

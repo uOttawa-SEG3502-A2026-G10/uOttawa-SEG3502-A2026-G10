@@ -1,0 +1,8 @@
+<article class="panel">
+  <span class="eyebrow">{{ hike().date }} · {{ difficulty(hike().difficulty) }}</span>
+  <h3>{{ hike().title }}</h3>
+  <p>{{ hike().trailName }} · {{ hike().organizerName }}</p>
+  <p>{{ hike().remainingPlaces }} place(s) disponible(s)</p>
+  @if (recommended()) { <p class="badge">Recommandée pour votre niveau</p> }
+  <button class="secondary" (click)="showDetails.emit(hike())">Voir les détails</button>
+</article>

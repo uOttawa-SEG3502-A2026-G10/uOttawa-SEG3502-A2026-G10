@@ -1,0 +1,32 @@
+<header class="site-header">
+  <a class="wordmark" routerLink="/hikes" aria-label="Cairn, accueil"><span aria-hidden="true">▲</span> CAIRN</a>
+  <nav aria-label="Navigation principale">
+    <a routerLink="/hikes" routerLinkActive="current" ariaCurrentWhenActive="page">Randonnées</a>
+    @if (session()?.email && !session()?.admin) {
+      <a routerLink="/registrations" routerLinkActive="current" ariaCurrentWhenActive="page">Mes inscriptions</a>
+      <a routerLink="/profile" routerLinkActive="current" ariaCurrentWhenActive="page">Mon profil</a>
+    }
+    @if (session()?.organizer) {
+      <a routerLink="/create-hike" routerLinkActive="current" ariaCurrentWhenActive="page">Créer une randonnée</a>
+    }
+    @if (session()?.organizer || session()?.admin) {
+      <a routerLink="/manage-hikes" routerLinkActive="current" ariaCurrentWhenActive="page">Gérer les randonnées</a>
+    }
+    @if (session()?.admin) {
+      <a routerLink="/admin" routerLinkActive="current" ariaCurrentWhenActive="page">Administration</a>
+    }
+    @if (session()?.email) {
+      <button type="button" (click)="logout()" [disabled]="request.busy">Déconnexion</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="current" ariaCurrentWhenActive="page">Connexion</a>
+      <a routerLink="/enroll" routerLinkActive="current" ariaCurrentWhenActive="page">Créer un compte</a>
+    }
+  </nav>
+</header>
+
+<main id="contenu">
+  @if (session()?.email; as email) { <p class="identity">Connecté : {{ email }}</p> }
+  <app-request-messages [request]="request"></app-request-messages>
+  <router-outlet (activate)="clearNotice()"></router-outlet>
+</main>
+<footer>CAR-HMS · Club Cairn · SEG 3502</footer>

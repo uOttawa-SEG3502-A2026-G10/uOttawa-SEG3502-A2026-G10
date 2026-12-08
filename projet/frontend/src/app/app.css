@@ -1,0 +1,57 @@
+.site-header {
+    background: #153c31;
+    color: white;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.5rem;
+    padding: 1rem max(1rem, calc((100vw - 76rem) / 2));
+}
+
+.wordmark {
+    text-decoration: none;
+    color: white;
+    font-size: 1.45rem;
+    font-weight: 850;
+    letter-spacing: .12em;
+}
+
+.wordmark span {
+    color: #aedd9d;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+nav a, nav button {
+    color: white;
+    background: transparent;
+    border: 0;
+    border-radius: .4rem;
+    padding: .55rem .75rem;
+    text-decoration: none;
+}
+
+nav a:hover, nav button:hover, nav .current {
+    background: #2b624f;
+}
+
+main {
+    width: min(76rem, 100% - 2rem);
+    margin: 1.25rem auto 4rem;
+}
+
+.identity {
+    font-size: .9rem;
+    color: #43584f;
+}
+
+footer {
+    padding: 1.4rem;
+    text-align: center;
+    color: #456053;
+    border-top: 1px solid var(--border);
+}

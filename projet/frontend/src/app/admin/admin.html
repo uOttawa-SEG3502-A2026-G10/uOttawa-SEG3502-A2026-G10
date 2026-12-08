@@ -1,0 +1,71 @@
+<app-request-messages [request]="request"></app-request-messages>
+<h1>Administration</h1>
+<section class="panel">
+  <h2>Adhésions et certifications</h2>
+  <form class="filters" #search="ngForm" (ngSubmit)="findHiker()">
+    <label>Courriel du membre <input name="target" type="email" required email [(ngModel)]="targetEmail"></label>
+    <button class="secondary" [disabled]="request.busy || search.invalid">Chercher le membre</button>
+  </form>
+  @if (administratorProfile; as record) {
+    <p>{{ record.profile.names }} — {{ record.email }}</p>
+    <form (ngSubmit)="saveMembership(record)">
+      <div class="fields">
+        <label>Adhésion
+          <select name="membership" [(ngModel)]="membershipForm.membershipStatus">
+            <option value="active">Active</option><option value="expired">Expirée</option><option value="suspended">Suspendue</option>
+          </select>
+        </label>
+        <label>Numéro de certification <input name="number" [(ngModel)]="membershipForm.certificateNumber"></label>
+        <label>Date de délivrance <input type="date" name="issued" [(ngModel)]="membershipForm.certificateIssueDate"></label>
+        <label>Date d’expiration <input type="date" name="expires" [(ngModel)]="membershipForm.certificateExpiryDate"></label>
+        <label>Niveau d’organisateur
+          <select name="organizerLevel" [(ngModel)]="membershipForm.organizerLevel">
+            <option value="">Aucun</option>
+            @for (level of levels; track level.value) { <option [value]="level.value">{{ level.label }}</option> }
+          </select>
+        </label>
+      </div>
+      <button class="primary" [disabled]="request.busy">Enregistrer l’adhésion et la certification</button>
+    </form>
+  }
+</section>
+<section class="panel">
+  <h2>Rapport d’utilisation des sentiers</h2>
+  <form class="filters" #criteria="ngForm" (ngSubmit)="generateReport()">
+    <label>Sentier
+      <select name="reportTrail" required [(ngModel)]="reportForm.trailId">
+        <option value="">Choisir un sentier</option>
+        @for (trail of trails; track trail.id) { <option [value]="trail.id">{{ trail.name }}</option> }
+      </select>
+    </label>
+    <label>Du <input type="date" name="from" required [(ngModel)]="reportForm.from"></label>
+    <label>Au <input type="date" name="to" required [(ngModel)]="reportForm.to"></label>
+    <button class="primary" [disabled]="request.busy || criteria.invalid">Générer le rapport</button>
+  </form>
+  @if (report; as totals) {
+    <dl class="totals" aria-label="Résultats du rapport">
+      <div><dt>Randonnées</dt><dd>{{ totals.hikeCount }}</dd></div>
+      <div><dt>Participants confirmés</dt><dd>{{ totals.participantCount }}</dd></div>
+      <div><dt>Randonnées annulées</dt><dd>{{ totals.cancelledHikeCount }}</dd></div>
+    </dl>
+  }
+</section>
+@if (session()?.demo) {
+  <section class="panel">
+    <h2>Tâches planifiées · Démonstration</h2>
+    <div class="actions">
+      <button class="primary" (click)="closeDue()" [disabled]="request.busy">Fermer les randonnées échues</button>
+      <label>Randonnée pour les rappels
+        <select [(ngModel)]="reminderId">
+          <option value="">Toutes les randonnées de demain</option>
+          <option value="demo-weather">Démo · Rappel météo</option>
+          <option value="demo-outage">Démo · Rappel en panne météo</option>
+        </select>
+      </label>
+      <button class="primary" (click)="sendReminders()" [disabled]="request.busy">Envoyer les rappels de demain</button>
+    </div>
+    @if (session()?.mailUrl; as mailUrl) {
+      <p><a [href]="mailUrl" target="_blank" rel="noopener">Ouvrir les courriels de démonstration (Mailpit)</a></p>
+    }
+  </section>
+}

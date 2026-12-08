@@ -1,0 +1,9 @@
+<app-request-messages [request]="request"></app-request-messages>
+<section class="panel">
+  <h1>Connexion</h1>
+  <form [formGroup]="form" (ngSubmit)="login()">
+    <label>Adresse courriel <input required type="email" autocomplete="username" name="email" formControlName="email"></label>
+    <label>Mot de passe <input required type="password" autocomplete="current-password" name="password" formControlName="password"></label>
+    <button class="primary" [disabled]="request.busy || form.invalid">Se connecter</button>
+  </form>
+</section>

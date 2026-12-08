@@ -1,0 +1,24 @@
+<app-request-messages [request]="request"></app-request-messages>
+<h1>Mes inscriptions</h1>
+<div class="cards">
+  @for (registration of registrations; track $index) {
+    <article class="panel">
+      <h2>{{ registration.hike.title }}</h2>
+      <p>{{ registration.hike.trailName }} · {{ when(registration.hike.startsAt) }}</p>
+      <p>Inscription {{ status(registration.status).toLocaleLowerCase() }}
+        @if (registration.waitlistPosition) { (position {{ registration.waitlistPosition }}) }
+      </p>
+      <div class="actions">
+        <button class="secondary" (click)="selected = registration.hike">Voir la randonnée</button>
+        @if (registration.status !== 'CANCELLED' && inFuture(registration.hike.registrationDeadline)) {
+          <button class="danger" (click)="withdraw(registration)" [disabled]="request.busy">Annuler mon inscription</button>
+        }
+      </div>
+    </article>
+  } @empty {
+    @if (!request.busy) { <p>Vous n’avez aucune inscription.</p> }
+  }
+</div>
+@if (selected; as hike) {
+  <section class="panel"><app-hike-details [hike]="hike"></app-hike-details></section>
+}

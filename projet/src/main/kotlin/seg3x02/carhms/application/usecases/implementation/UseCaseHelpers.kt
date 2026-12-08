@@ -45,7 +45,10 @@ class UseCaseHelpers(
         val notification = transactions.run {
             val existing = notifications.find(hike.id, recipient, kind)
             if (kind == "reminder" && existing?.status == DeliveryStatus.SENT) return@run null
-            if (kind == "reminder" && existing != null) existing else {
+            if (kind == "reminder" && existing != null) existing.also {
+                it.retry(body)
+                notifications.save(it)
+            } else {
                 notifications.create(hike.id, recipient, kind, "Cairn: ${hike.details.title}", body, clock.instant())
                     .also { event("NotificationRequested", it.id, mapOf("kind" to kind)) }
             }

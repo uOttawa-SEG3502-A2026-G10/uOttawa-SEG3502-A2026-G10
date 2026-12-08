@@ -1,0 +1,21 @@
+<app-request-messages [request]="request"></app-request-messages>
+<section class="panel">
+  <h1>Créer un compte randonneur</h1>
+  <form #form="ngForm" (ngSubmit)="enroll()">
+    <div class="fields">
+      <label>Code d’invitation <input required name="invitation" [(ngModel)]="enrollment.invitationCode"></label>
+      <label>Adresse courriel <input required email type="email" autocomplete="username" name="email" [(ngModel)]="enrollment.email"></label>
+      <label>Mot de passe <input required minlength="8" type="password" autocomplete="new-password" name="password" [(ngModel)]="enrollment.password"></label>
+    </div>
+    <app-profile-inputs [fields]="enrollmentProfile"></app-profile-inputs>
+    <fieldset>
+      <legend>Décharge de responsabilité</legend>
+      <p>La randonnée comporte des risques, notamment de chute, de blessure et d’exposition aux intempéries. Je reconnais ces risques et accepte la décharge de responsabilité du club pour ma participation.</p>
+      <label class="checkbox"><input type="checkbox" name="waiver" [(ngModel)]="enrollment.waiverAccepted"> J’accepte la décharge.</label>
+      <p>Si le membre a moins de 18 ans, son tuteur légal doit compléter les deux champs suivants.</p>
+      <label>Nom du tuteur légal <input name="guardian" [(ngModel)]="enrollment.guardianName"></label>
+      <label class="checkbox"><input type="checkbox" name="guardianWaiver" [(ngModel)]="enrollment.guardianWaiverAccepted"> Le tuteur accepte la décharge.</label>
+    </fieldset>
+    <button class="primary" [disabled]="request.busy || form.invalid">S’enregistrer</button>
+  </form>
+</section>

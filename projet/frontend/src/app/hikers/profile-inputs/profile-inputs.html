@@ -1,0 +1,13 @@
+<div class="fields">
+  <label>Nom complet <input name="names" required [(ngModel)]="fields().names"></label>
+  <label>Téléphone <input name="phoneNumber" required type="tel" [(ngModel)]="fields().phoneNumber"></label>
+  <label>Adresse <input name="homeAddress" required [(ngModel)]="fields().homeAddress"></label>
+  <label>Date de naissance <input name="dateOfBirth" required type="date" [(ngModel)]="fields().dateOfBirth"></label>
+  <label>Contact d’urgence <input name="emergencyContactName" required [(ngModel)]="fields().emergencyContactName"></label>
+  <label>Téléphone d’urgence <input name="emergencyContactPhone" required type="tel" [(ngModel)]="fields().emergencyContactPhone"></label>
+  <label>Niveau
+    <select name="skillLevel" required [(ngModel)]="fields().skillLevel">
+      @for (level of levels; track level.value) { <option [value]="level.value">{{ level.label }}</option> }
+    </select>
+  </label>
+</div>
