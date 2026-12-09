@@ -9,7 +9,7 @@
       <label>Sentier
         <select name="trail" required [(ngModel)]="hikeForm.trailId" (ngModelChange)="clearPoint()">
           <option value="">Choisir un sentier</option>
-          @for (trail of trails; track trail.id) { <option [value]="trail.id">{{ trail.name }} — {{ difficulty(trail.difficulty) }}</option> }
+          @for (trail of trails; track trail.id) { <option [value]="trail.id">{{ trail.name }} - {{ difficulty(trail.difficulty) }}</option> }
         </select>
       </label>
       <label>Date <input required type="date" name="date" [min]="today" [(ngModel)]="hikeForm.date"></label>

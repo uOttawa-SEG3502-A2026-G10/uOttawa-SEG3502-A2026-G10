@@ -7,7 +7,7 @@
     <button class="secondary" [disabled]="request.busy || search.invalid">Chercher le membre</button>
   </form>
   @if (administratorProfile; as record) {
-    <p>{{ record.profile.names }} — {{ record.email }}</p>
+    <p>{{ record.profile.names }} - {{ record.email }}</p>
     <form (ngSubmit)="saveMembership(record)">
       <div class="fields">
         <label>Adhésion
