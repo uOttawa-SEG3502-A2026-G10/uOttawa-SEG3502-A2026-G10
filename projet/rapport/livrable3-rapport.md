@@ -124,8 +124,7 @@ OpenCode avec **OpenAI GPT-6.2 Sol** a aidé à planifier puis à produire les a
 
 ## Démonstration
 
-# TODO: À FAIRE/CHANGER LE LIEN
-[Vidéo de démonstration - CAR-HMS](livrable3-demo.mp4)
+[Vidéo de démonstration - CAIRN](livrable3-demo.mp4)
 
 La capture du navigateur couvre les 12 cas d’utilisation, dont la création et la consultation d’un point de rencontre, puis compare deux courriels ouverts dans Mailpit: le premier avec l’avertissement météo, le second après l’arrêt effectif du conteneur de prévisions.
 

@@ -6,7 +6,7 @@ services:
       backend:
         condition: service_started
     ports:
-      - "127.0.0.1:8080:80"
+      - "8080:80"
 
   backend:
     build:
@@ -26,11 +26,30 @@ services:
       POSTGRES_PASSWORD: cairn-local
     volumes:
       - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
 
   mailpit:
     image: axllent/mailpit:v1.27.8
     ports:
-      - "127.0.0.1:8025:8025"
+      - "8025:8025"
 
+## Faux weather service pour tester les messages météo
+#  weather-fixture:
+#    image: nginx:1.28-alpine
+#    configs:
+#      - source: weather-fixture
+#        target: /etc/nginx/conf.d/default.conf
+#
+#configs:
+#  weather-fixture:
+#    content: |
+#      server {
+#        listen 80;
+#        location = /v1/forecast {
+#          default_type application/json;
+#          return 200 '{"daily":{"time":["$$arg_start_date"],"rain_sum":[5.0],"showers_sum":[0.0],"snowfall_sum":[0.0]}}';
+#        }
+#      }
 volumes:
   db-data:
