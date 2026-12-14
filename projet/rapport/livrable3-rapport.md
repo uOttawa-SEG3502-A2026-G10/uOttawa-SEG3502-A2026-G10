@@ -68,7 +68,7 @@ flowchart LR
 ## Conception de l’expérience utilisateur
 
 ### Wireframe (consultation)
-# TODO: À FAIRE
+![Wireframe](livrable3-wireframe.png)
 
 ### Storyboard: connexion
 
